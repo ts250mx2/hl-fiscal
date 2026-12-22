@@ -14,7 +14,7 @@ import { db } from "./sql";
 export const idCsf = (empresaId: string) => `csf:${empresaId}`;
 export const idOpinion = (empresaId: string) => `opinion:${empresaId}`;
 export const idCfdi = (empresaId: string, uuid: string) => `cfdi:${empresaId}:${uuid}`;
-export const idEmitido = (tipo: "factura" | "pago" | "recibo", id: string) => `emitido:${tipo}:${id}`;
+export const idEmitido = (tipo: "factura" | "pago" | "recibo" | "retencion", id: string) => `emitido:${tipo}:${id}`;
 export const idPaquete = (packageId: string) => `paquete:${packageId}`;
 
 function aBuffer(c: unknown): Buffer {

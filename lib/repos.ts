@@ -520,6 +520,37 @@ export async function listarBoveda(
   return r.map(mapCfdi);
 }
 
+/* ---------- CFDI de Retenciones 2.0 ---------- */
+
+export async function siguienteFolioRetencion(empresaId: string): Promise<number> {
+  const r = await rows("SELECT COALESCE(MAX(folioInt), 0) + 1 AS n FROM retenciones WHERE empresaId = ?", [empresaId]);
+  return Number(r[0].n);
+}
+
+export async function guardarRetencion(ret: import("./sat/retenciones").Retencion): Promise<void> {
+  await run(
+    `INSERT INTO retenciones (id, empresaId, estado, uuid, folioInt, ejercicio, receptorRfc, receptorNombre, montoTotRet, datosJson, creadoEl)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE estado = VALUES(estado), uuid = VALUES(uuid), montoTotRet = VALUES(montoTotRet), datosJson = VALUES(datosJson)`,
+    [
+      ret.id, ret.emisorId, ret.estado, ret.uuid ?? null, ret.folioInt, ret.ejercicio,
+      ret.receptorRfc ?? ret.receptorNumRegIdTrib ?? null, ret.receptorNombre, ret.montoTotRet,
+      JSON.stringify(ret), ret.creadoEl,
+    ],
+  );
+}
+
+export async function listarRetenciones(empresaIds: string[]): Promise<import("./sat/retenciones").Retencion[]> {
+  if (empresaIds.length === 0) return [];
+  const r = await rows("SELECT datosJson FROM retenciones WHERE empresaId IN (?) ORDER BY creadoEl DESC LIMIT 500", [empresaIds]);
+  return r.map((x) => JSON.parse(String(x.datosJson)));
+}
+
+export async function getRetencion(id: string): Promise<import("./sat/retenciones").Retencion | null> {
+  const r = await rows("SELECT datosJson FROM retenciones WHERE id = ?", [id]);
+  return r[0] ? JSON.parse(String(r[0].datosJson)) : null;
+}
+
 /** Toda la bóveda de una empresa, sin el tope de la vista (para derivarla a operación). */
 export async function listarBovedaCompleta(empresaId: string): Promise<CfdiDescargado[]> {
   const r = await rows("SELECT * FROM cfdi_descargados WHERE empresaId = ? ORDER BY fecha DESC", [empresaId]);

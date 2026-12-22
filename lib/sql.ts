@@ -304,6 +304,20 @@ const DDL: string[] = [
     PRIMARY KEY (rfc, supuesto),
     KEY idx_rfc (rfc)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS retenciones (
+    id CHAR(36) NOT NULL PRIMARY KEY,
+    empresaId CHAR(36) NOT NULL,
+    estado VARCHAR(16) NOT NULL,
+    uuid CHAR(36) NULL,
+    folioInt INT NOT NULL,
+    ejercicio CHAR(4) NOT NULL,
+    receptorRfc VARCHAR(20) NULL,
+    receptorNombre VARCHAR(255) NULL,
+    montoTotRet DECIMAL(14,2) NOT NULL DEFAULT 0,
+    datosJson MEDIUMTEXT NOT NULL,
+    creadoEl VARCHAR(32) NOT NULL,
+    KEY idx_empresa (empresaId, creadoEl)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 ];
 
 // Cambios sobre tablas ya existentes: se aplican en cada arranque ignorando

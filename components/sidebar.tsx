@@ -28,6 +28,7 @@ import {
   ArrowLeftRight,
   TrendingUp,
   Gauge,
+  ReceiptText,
 } from "lucide-react";
 import { useSesion } from "./session-provider";
 import type { Rol } from "@/lib/types";
@@ -44,6 +45,7 @@ const NAV: Item[] = [
   { href: "/despacho", label: "Torre de control", icon: Gauge, roles: ["admin", "supervisor", "auxiliar"] },
   { href: "/facturas", label: "Facturas", icon: FileText },
   { href: "/pagos", label: "Pagos (REP)", icon: HandCoins },
+  { href: "/retenciones", label: "Retenciones", icon: ReceiptText, roles: ["admin", "supervisor", "auxiliar"] },
   { href: "/cxc", label: "Por cobrar", icon: Wallet },
   { href: "/conciliacion", label: "Conciliación", icon: ArrowLeftRight, roles: ["admin", "supervisor", "auxiliar"] },
   { href: "/cxp", label: "Por pagar", icon: CalendarClock },
